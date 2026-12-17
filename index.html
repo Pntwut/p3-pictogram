@@ -1,8 +1,8 @@
 <!doctype html><html lang="th"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>นักสืบแผนภูมิรูปภาพ • ป.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(#dce5e6 1px,transparent 1px) 0 0/20px 20px,#faf7eb;color:#163453;font:clamp(18px,2vw,23px)/1.45 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:14px}nav,header,footer,.flex{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer{justify-content:space-between}button{font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation;min-width:47px;min-height:47px;background:white;color:inherit;border:2px solid #b7ccd4;border-radius:15px;padding:6px 14px}button:active{transform:translateY(2px)}.on,.go{background:#165381;color:white;border-color:#165381}.check{background:#076b60;color:white;border-color:#076b60}.gold{background:#ffda74;border-color:#daa135}button:disabled{opacity:.48}nav{margin:10px 0}nav button{flex:1;padding:4px;font-size:.85em}article{background:white;border:2px solid #d6e2df;border-radius:24px;padding:18px;box-shadow:0 6px #dfebe5}h1,h2,p{margin:5px 0 12px}h1{font-size:clamp(30px,4vw,49px)}h2{font-size:1.24em}.stars{color:#935900;font-size:1.35em;letter-spacing:4px}.center{text-align:center}.center .flex{justify-content:center}footer{margin-top:16px}.strip{background:#e5f6f2;border-radius:15px;padding:12px;margin:12px 0}.row{display:grid;grid-template-columns:25% 1fr auto;align-items:center;padding:6px 0;gap:6px;border-bottom:1px solid #cedddf}.row b{font-size:.93em}.ball{display:inline-block;background:#147ba0;width:29px;height:29px;border-radius:50%;vertical-align:middle;margin:3px}.half{width:14.5px;border-radius:30px 0 0 30px;margin-right:17.5px}.pop{animation:pop .45s both}@keyframes pop{from{opacity:0;transform:translateY(-12px) scale(.4)}}.warn{color:#a23810}.ok{color:#006354}.result{font-weight:bold;padding:10px 0}.badge{padding:6px 12px;background:#fff0c6;border-radius:12px}small{font-size:.83em}iframe{width:100%;height:82vh;border:0}svg{vertical-align:middle}.join{display:inline-block;animation:join 1.4s both;transform-origin:center}@keyframes join{from{transform:translateX(58px) rotate(180deg)}to{transform:translateX(0) rotate(180deg)}}@media(max-width:680px){main,article{padding:8px}nav button{flex:1 0 21%}.row{grid-template-columns:32% 1fr}.row .flex{grid-column:1/-1}.ball{width:22px;height:22px}.half{width:11px;margin-right:14px}button{padding:5px 9px}}
-@media(min-width:900px) and (max-height:880px){body{font-size:18px}main{padding:6px}article{padding:8px 16px}.row{padding:3px}.strip{margin:5px 0;padding:5px}nav,footer{margin:5px 0}button{min-height:44px;padding:4px 12px}.result:empty{display:none}}body{-webkit-text-size-adjust:100%}</style>
-<main><header><b>คณิตศาสตร์ ป.3　•　หน่วยนักสืบ</b><span id=stars class=stars></span><button onclick="lab()">ทดลองข้อมูลเอง</button></header><nav id=nav></nav><article id=page><h2>นักสืบแผนภูมิรูปภาพ</h2><p>หากข้อความนี้ยังอยู่ ให้เปิดลิงก์เว็บไซต์บทเรียนใน Safari เพื่อใช้ปุ่มและกิจกรรม</p><p>ระหว่างนี้ลองคิดดูว่า ถ้า 1 รูปแทน 6 คน ครึ่งรูปจะแทนกี่คน?</p></article><footer id=foot></footer></main>
+@media(min-width:900px) and (max-height:880px){body{font-size:18px}main{padding:6px}article{padding:8px 16px}.row{padding:3px}.strip{margin:5px 0;padding:5px}nav,footer{margin:5px 0}button{min-height:44px;padding:4px 12px}.result:empty{display:none}}body{-webkit-text-size-adjust:100%}body.wide main{max-width:none;padding:6px max(8px,env(safe-area-inset-right)) 12px max(8px,env(safe-area-inset-left))}body.wide header>b{display:none}body.wide header{justify-content:flex-end}body.wide .stars{margin-right:auto}body.wide article{min-height:53vh}body.wide iframe{height:90vh}#screen{display:inline-flex;align-items:center;gap:7px}#screen svg{width:23px;height:23px}#notice{font-size:16px;color:#164d52}#notice:empty{display:none}html:fullscreen{overflow:auto;background:#faf7eb}html:-webkit-full-screen{overflow:auto;background:#faf7eb}</style>
+<main><header><b>คณิตศาสตร์ ป.3　•　หน่วยนักสืบ</b><span id=stars class=stars></span><button onclick="lab()">ทดลองข้อมูลเอง</button><button id="screen" class="go" onclick="toggleScreen()" aria-pressed="false">เต็มจอ</button></header><div id="notice" role="status"></div><nav id=nav></nav><article id=page><h2>นักสืบแผนภูมิรูปภาพ</h2><p>หากข้อความนี้ยังอยู่ ให้เปิดลิงก์เว็บไซต์บทเรียนใน Safari เพื่อใช้ปุ่มและกิจกรรม</p><p>ระหว่างนี้ลองคิดดูว่า ถ้า 1 รูปแทน 6 คน ครึ่งรูปจะแทนกี่คน?</p></article><footer id=foot></footer></main>
 <script>
 const data=[
 ['จำนวนนักเรียนที่ชอบผลไม้แต่ละชนิด','คน',['มะม่วง','แตงโม','ส้ม','กล้วย'],[12,8,6,4]],
@@ -56,4 +56,33 @@ h+='<div class="result '+(bad?'warn':'ok')+'" role=status>'+(show?'ตรวจ�
 $('page').innerHTML=h
 }
 init()
+let expanded=false
+function nativeScreen(){return !!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitIsFullScreen)}
+function syncScreen(){
+ const native=nativeScreen()
+ if(native)expanded=false
+ const wide=native||expanded
+ document.body.classList.toggle('wide',wide)
+ $('screen').setAttribute('aria-pressed',String(wide))
+ $('screen').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="'+(wide?'M2 8h6V2M16 2v6h6M2 16h6v6M16 22v-6h6':'M2 9V2h7M15 2h7v7M2 15v7h7M15 22h7v-7')+'"/></svg>'+(native?'ออกจากเต็มจอ':expanded?'ย่อกลับ':'เต็มจอ')
+ $('notice').textContent=expanded?'เปิดเต็มจอไม่ได้ในหน้าต่างนี้ จึงขยายพื้นที่บทเรียนให้แล้ว':''
+}
+async function toggleScreen(){
+ const root=document.documentElement
+ if(nativeScreen()){
+ try{await (document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen).call(document)}catch(e){$('notice').textContent='ใช้ปุ่มออกจากเต็มจอของเบราว์เซอร์';return}
+ }else if(expanded){expanded=false}
+ else{
+ const request=root.requestFullscreen||root.webkitRequestFullscreen||root.webkitRequestFullScreen
+ try{if(request)await request.call(root);else expanded=true}catch(e){expanded=true}
+ }
+ syncScreen()
+}
+function failedScreen(){expanded=!nativeScreen();syncScreen()}
+document.addEventListener('fullscreenchange',syncScreen)
+document.addEventListener('webkitfullscreenchange',syncScreen)
+document.addEventListener('fullscreenerror',failedScreen)
+document.addEventListener('webkitfullscreenerror',failedScreen)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded){expanded=false;syncScreen()}})
+syncScreen()
 </script></html>
